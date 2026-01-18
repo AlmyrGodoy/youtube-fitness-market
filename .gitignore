@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+.venv
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Dados
+data/bronze/
+data/silver/
+data/gold/
+
+# Config sensível
+config/api_keys.env
+
+# Logs e outputs
+logs/
+outputs/
+
+# SO / IDE
+.DS_Store
+.vscode/
+.idea/
