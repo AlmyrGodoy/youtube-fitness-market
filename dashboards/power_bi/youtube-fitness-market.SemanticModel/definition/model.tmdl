@@ -1,0 +1,29 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["dim_time","dim_channel","dim_video","dim_category","fact_video_daily_metrics","fact_video_kpi_daily","fact_channel_kpis_daily","fact_market_kpis_daily"]
+
+ref table dim_time
+ref table DateTableTemplate_a0ba9c5e-3460-4768-9b56-987dd2475989
+ref table LocalDateTable_b9b6e3d4-4ea3-44e1-97b9-b33631b129b8
+ref table dim_channel
+ref table LocalDateTable_d3e8602a-328f-463c-bcaf-acfda4a84432
+ref table dim_video
+ref table LocalDateTable_656b5d66-323b-4192-943e-ed08a367e887
+ref table dim_category
+ref table fact_video_daily_metrics
+ref table fact_video_kpi_daily
+ref table fact_channel_kpis_daily
+ref table fact_market_kpis_daily
+
+ref cultureInfo pt-BR
+

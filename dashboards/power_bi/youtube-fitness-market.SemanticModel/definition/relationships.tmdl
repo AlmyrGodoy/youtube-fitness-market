@@ -1,0 +1,43 @@
+relationship 3b3688ac-7aec-4403-bdfa-f58e4eb38e1b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_time.date
+	toColumn: LocalDateTable_b9b6e3d4-4ea3-44e1-97b9-b33631b129b8.Date
+
+relationship 22423025-05ab-4765-9c19-8a64cce18f08
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_channel.published_at
+	toColumn: LocalDateTable_d3e8602a-328f-463c-bcaf-acfda4a84432.Date
+
+relationship 9ef79dd5-0d7e-4038-a790-5befd5bab846
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_video.published_at
+	toColumn: LocalDateTable_656b5d66-323b-4192-943e-ed08a367e887.Date
+
+relationship c565aeb9-87c5-f2e9-07b4-0100e7ec74c5
+	fromColumn: fact_video_daily_metrics.time_sk
+	toColumn: dim_time.time_sk
+
+relationship aa583bdb-da80-910a-6220-1e6a1e6eadb6
+	fromColumn: fact_video_kpi_daily.time_sk
+	toColumn: dim_time.time_sk
+
+relationship e2c6a400-5171-8403-c457-a7093a05a58a
+	fromColumn: fact_channel_kpis_daily.time_sk
+	toColumn: dim_time.time_sk
+
+relationship a152a765-af76-a4ee-f6ec-66dda84f127e
+	fromColumn: fact_market_kpis_daily.time_sk
+	toColumn: dim_time.time_sk
+
+relationship 52ca533c-b2ba-b732-2efb-fdcc96979650
+	fromColumn: fact_video_daily_metrics.video_sk
+	toColumn: dim_video.video_sk
+
+relationship 800d0ff7-77a0-4517-c7ba-efd14d5c7fb7
+	fromColumn: fact_video_kpi_daily.video_sk
+	toColumn: dim_video.video_sk
+
+relationship 82231c80-989e-6898-86f8-623dccb109f6
+	fromColumn: fact_channel_kpis_daily.channel_sk
+	toColumn: dim_channel.channel_sk
+

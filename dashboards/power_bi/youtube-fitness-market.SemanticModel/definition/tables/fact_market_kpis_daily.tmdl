@@ -1,0 +1,52 @@
+table fact_market_kpis_daily
+	lineageTag: 4c2a503a-8068-410c-ae2b-1a9eb79ee46a
+
+	column time_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: aacbacf4-3303-4755-8b1b-90735403b04e
+		summarizeBy: none
+		sourceColumn: time_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_views_market
+		dataType: int64
+		formatString: 0
+		lineageTag: 56a18b31-b084-45b7-ab92-838ced626f79
+		summarizeBy: sum
+		sourceColumn: total_views_market
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_subscribers_market
+		dataType: int64
+		formatString: 0
+		lineageTag: 7cb3bdff-2786-4656-97fa-f22784866491
+		summarizeBy: sum
+		sourceColumn: total_subscribers_market
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_engagement_market
+		dataType: double
+		lineageTag: c4908b78-0fb2-46fd-aeda-0ce7496afd06
+		summarizeBy: sum
+		sourceColumn: avg_engagement_market
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_market_kpis_daily = m
+		mode: import
+		source =
+				let
+				    Fonte = Parquet.Document(File.Contents("C:\Users\Almyr Godoy\Desktop\Trabalhos e Análise de Dados\1.0 Projetos GITHUB\youtube-fitness-market\data\gold\fact\fact_market_kpis_daily.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

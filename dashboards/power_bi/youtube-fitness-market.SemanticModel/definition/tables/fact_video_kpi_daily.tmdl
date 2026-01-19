@@ -1,0 +1,111 @@
+table fact_video_kpi_daily
+	lineageTag: ddf04be9-b78a-4075-8053-3d50acb515b6
+
+	column video_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: fa390bd2-1e05-420a-92e5-e49bc888163d
+		summarizeBy: none
+		sourceColumn: video_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 47b5b38b-413b-4232-ac86-26f916873e54
+		summarizeBy: sum
+		sourceColumn: channel_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column time_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 24f1f0fd-0286-4c9d-b62d-bb7cd2ae14ad
+		summarizeBy: none
+		sourceColumn: time_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column view_count
+		dataType: int64
+		formatString: 0
+		lineageTag: a7d56660-8303-4c95-b3cd-d24acdda46c2
+		summarizeBy: sum
+		sourceColumn: view_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column like_count
+		dataType: double
+		lineageTag: a8f3abf0-9b47-41b2-b0f2-8045f820caaf
+		summarizeBy: sum
+		sourceColumn: like_count
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column comment_count
+		dataType: double
+		lineageTag: b267ffe9-73d0-43ef-8d05-f995dd1a80e3
+		summarizeBy: sum
+		sourceColumn: comment_count
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column engagement_rate
+		dataType: double
+		lineageTag: a0352577-6b87-4aa3-8498-830f09b7e6fc
+		summarizeBy: sum
+		sourceColumn: engagement_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column like_rate
+		dataType: double
+		lineageTag: 629bd278-7b00-4f2d-8160-8230f8063be2
+		summarizeBy: sum
+		sourceColumn: like_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column comment_rate
+		dataType: double
+		lineageTag: e8fbf4c7-cbb3-44d8-b742-2722de09dbb3
+		summarizeBy: sum
+		sourceColumn: comment_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column views_per_day_since_publish
+		dataType: double
+		lineageTag: 47c7aaf6-a654-4b92-bd65-a12ee8ca6b39
+		summarizeBy: sum
+		sourceColumn: views_per_day_since_publish
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_video_kpi_daily = m
+		mode: import
+		source =
+				let
+				    Fonte = Parquet.Document(File.Contents("C:\Users\Almyr Godoy\Desktop\Trabalhos e Análise de Dados\1.0 Projetos GITHUB\youtube-fitness-market\data\gold\fact\fact_video_kpis_daily.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

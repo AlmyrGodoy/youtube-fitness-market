@@ -1,0 +1,81 @@
+table dim_channel
+	lineageTag: 5f293325-14a0-4e87-88db-2a1514e7dc3e
+
+	column channel_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: f036c9c1-2903-4aea-8055-4184de2577ce
+		summarizeBy: none
+		sourceColumn: channel_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_id
+		dataType: string
+		lineageTag: e09bd197-5a24-48db-ac4a-32745f4c2af6
+		summarizeBy: none
+		sourceColumn: channel_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column title
+		dataType: string
+		lineageTag: da217bed-c09f-4b79-8a1c-cf4fb4a19a3a
+		summarizeBy: none
+		sourceColumn: title
+
+		annotation SummarizationSetBy = Automatic
+
+	column subscriber_count
+		dataType: string
+		lineageTag: 08790c3b-979c-40ae-b1ae-c4cab1d8f3f6
+		summarizeBy: none
+		sourceColumn: subscriber_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column video_count
+		dataType: string
+		lineageTag: a1f356dd-5619-407a-97c0-01209959384e
+		summarizeBy: none
+		sourceColumn: video_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column view_count
+		dataType: string
+		lineageTag: 552f8916-d574-4591-b6f5-8ab742308195
+		summarizeBy: none
+		sourceColumn: view_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column published_at
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5aea38c5-3dd7-485a-8dcd-49c76c354516
+		summarizeBy: none
+		sourceColumn: published_at
+
+		variation Variation
+			isDefault
+			relationship: 22423025-05ab-4765-9c19-8a64cce18f08
+			defaultHierarchy: LocalDateTable_d3e8602a-328f-463c-bcaf-acfda4a84432.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition dim_channel = m
+		mode: import
+		source =
+				let
+				    Fonte = Parquet.Document(File.Contents("C:\Users\Almyr Godoy\Desktop\Trabalhos e Análise de Dados\1.0 Projetos GITHUB\youtube-fitness-market\data\gold\dim\dim_channel.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"published_at", type date}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

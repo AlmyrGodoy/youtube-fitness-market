@@ -1,0 +1,62 @@
+table fact_video_daily_metrics
+	lineageTag: 3baad092-a107-49a5-a7df-5b48fc98ce45
+
+	column video_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: f23f36f2-e595-4d0e-8216-f7b8a5f844d0
+		summarizeBy: none
+		sourceColumn: video_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column time_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ae831af-6f36-4b5a-a4e8-53242a126f2f
+		summarizeBy: none
+		sourceColumn: time_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column view_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 1bb48970-5b1a-4ecf-bf8c-30dc4a4aa1cf
+		summarizeBy: sum
+		sourceColumn: view_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column like_count
+		dataType: double
+		lineageTag: 33b0f491-1e2a-4cf5-973b-afff04187a2c
+		summarizeBy: sum
+		sourceColumn: like_count
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column comment_count
+		dataType: double
+		lineageTag: 417ea899-121d-4455-b702-f5adfc74c2ee
+		summarizeBy: sum
+		sourceColumn: comment_count
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_video_daily_metrics = m
+		mode: import
+		source =
+				let
+				    Fonte = Parquet.Document(File.Contents("C:\Users\Almyr Godoy\Desktop\Trabalhos e Análise de Dados\1.0 Projetos GITHUB\youtube-fitness-market\data\gold\fact\fact_video_daily_metrics.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
