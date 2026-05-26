@@ -1,0 +1,7 @@
+# Dependências de produção
+-r requirements.txt
+
+# Testes
+pytest==8.3.5
+pytest-cov==6.1.0
+pandera==0.23.1

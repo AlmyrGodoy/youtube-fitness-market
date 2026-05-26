@@ -26,3 +26,7 @@ outputs/
 .DS_Store
 .vscode/
 .idea/
+
+.venv/
+__pycache__/
+.env

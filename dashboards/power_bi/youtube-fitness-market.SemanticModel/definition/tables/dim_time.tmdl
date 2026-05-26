@@ -1,0 +1,76 @@
+table dim_time
+	lineageTag: c81ccee0-96d2-4d7a-b2b3-117e700f09d7
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e220be2c-327f-4cc7-987c-35f4070bcf85
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: 3b3688ac-7aec-4403-bdfa-f58e4eb38e1b
+			defaultHierarchy: LocalDateTable_b9b6e3d4-4ea3-44e1-97b9-b33631b129b8.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column time_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 0c27a738-6eb1-4ac6-8aac-cbd2a1c6789c
+		summarizeBy: none
+		sourceColumn: time_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: fb4c975e-d0da-45db-9772-feb441f37346
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: e136bcc7-f542-4973-aa68-29536baf9d28
+		summarizeBy: sum
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column day
+		dataType: int64
+		formatString: 0
+		lineageTag: 9b07a4f4-899c-45ce-a992-6fafb66ab0ba
+		summarizeBy: sum
+		sourceColumn: day
+
+		annotation SummarizationSetBy = Automatic
+
+	column week
+		dataType: int64
+		formatString: 0
+		lineageTag: a1177277-899b-41c5-8295-41c0eb85ce00
+		summarizeBy: sum
+		sourceColumn: week
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_time = m
+		mode: import
+		source =
+				let
+				    Fonte = Parquet.Document(File.Contents("C:\Users\Almyr Godoy\Desktop\Trabalhos e Análise de Dados\1.0 Projetos GITHUB\youtube-fitness-market\data\gold\dim\dim_time.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,41 @@
+table dim_category
+	isHidden
+	lineageTag: ad64117c-3930-4064-93f3-06e214444c4a
+
+	column category_sk
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 762f6649-b28f-41fb-a980-08915f93b12c
+		summarizeBy: sum
+		sourceColumn: category_sk
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_id
+		dataType: string
+		isHidden
+		lineageTag: b881cb59-993a-467a-a3c3-85360939c76d
+		summarizeBy: none
+		sourceColumn: category_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_category = m
+		mode: import
+		source =
+				let
+				    Fonte = Parquet.Document(File.Contents("C:\Users\Almyr Godoy\Desktop\Trabalhos e Análise de Dados\1.0 Projetos GITHUB\youtube-fitness-market\data\gold\dim\dim_category.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				in
+				    Fonte
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

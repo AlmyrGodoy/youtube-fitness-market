@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "youtube-fitness-market"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8e682dcd-83cd-443d-be01-13a67e31ea66"
+  }
+}
