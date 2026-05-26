@@ -4,8 +4,8 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 50,
-        "y": 108.99999618530273
+        "x": 346.66667129054213,
+        "y": 119.99999537612452
       },
       "nodes": [
         {
@@ -19,12 +19,12 @@
             "height": 128,
             "width": 234
           },
-          "zIndex": 8
+          "zIndex": 7
         },
         {
           "location": {
-            "x": 463.04779962137127,
-            "y": 561.71862181566269
+            "x": 586.53264810621988,
+            "y": 672.13528848232932
           },
           "nodeIndex": "dim_channel",
           "nodeLineageTag": "5f293325-14a0-4e87-88db-2a1514e7dc3e",
@@ -45,7 +45,7 @@
             "height": 224,
             "width": 234
           },
-          "zIndex": 7
+          "zIndex": 6
         },
         {
           "location": {
@@ -69,19 +69,19 @@
           "nodeLineageTag": "072a334b-f3cd-4ed8-88f3-ad7f39b6bfd6",
           "size": {
             "height": 300,
-            "width": 234
+            "width": 238.5454545454545
           },
-          "zIndex": 5
+          "zIndex": 8
         },
         {
           "location": {
-            "x": 1333.9771953327518,
-            "y": 482.45294211665225
+            "x": 1373.5605286660852,
+            "y": 357.45294211665225
           },
           "nodeIndex": "fact_market_kpis_daily",
           "nodeLineageTag": "4c2a503a-8068-410c-ae2b-1a9eb79ee46a",
           "size": {
-            "height": 176,
+            "height": 269.93939393939388,
             "width": 234
           },
           "zIndex": 3
@@ -97,7 +97,7 @@
             "height": 200,
             "width": 234
           },
-          "zIndex": 6
+          "zIndex": 5
         },
         {
           "location": {
@@ -114,7 +114,7 @@
         }
       ],
       "name": "Todas as tabelas",
-      "zoomValue": 80,
+      "zoomValue": 66,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,
       "hideKeyFieldsWhenCollapsed": false,

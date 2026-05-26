@@ -27,26 +27,36 @@ table dim_channel
 		annotation SummarizationSetBy = Automatic
 
 	column subscriber_count
-		dataType: string
+		dataType: int64
+		formatString: 0
 		lineageTag: 08790c3b-979c-40ae-b1ae-c4cab1d8f3f6
-		summarizeBy: none
+		dataCategory: Barcode
+		summarizeBy: max
 		sourceColumn: subscriber_count
 
-		annotation SummarizationSetBy = Automatic
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = User
 
 	column video_count
-		dataType: string
+		dataType: int64
+		formatString: 0
 		lineageTag: a1f356dd-5619-407a-97c0-01209959384e
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: video_count
+
+		changedProperty = DataType
 
 		annotation SummarizationSetBy = Automatic
 
 	column view_count
-		dataType: string
+		dataType: int64
+		formatString: 0
 		lineageTag: 552f8916-d574-4591-b6f5-8ab742308195
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: view_count
+
+		changedProperty = DataType
 
 		annotation SummarizationSetBy = Automatic
 

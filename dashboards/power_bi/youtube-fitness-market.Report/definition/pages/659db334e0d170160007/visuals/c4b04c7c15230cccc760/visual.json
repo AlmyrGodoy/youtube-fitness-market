@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "c4b04c7c15230cccc760",
   "position": {
-    "x": 38.422084122012095,
-    "y": 220.92698370156955,
-    "z": 0,
-    "height": 111.14960049582071,
-    "width": 296.39893465552188,
+    "x": 36.193219007723521,
+    "y": 326.94541170310248,
+    "z": 1000,
+    "height": 160.45660426757428,
+    "width": 471.71828773399659,
     "tabOrder": 0
   },
   "visual": {
@@ -17,23 +17,17 @@
           "projections": [
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "fact_market_kpis_daily"
-                        }
-                      },
-                      "Property": "total_views_market"
+                    "SourceRef": {
+                      "Entity": "fact_market_kpis_daily"
                     }
                   },
-                  "Function": 0
+                  "Property": "Total Views"
                 }
               },
-              "queryRef": "Sum(fact_market_kpis_daily.total_views_market)",
-              "nativeQueryRef": "Total de Visualizações (Mercado)",
-              "displayName": "Total de Visualizações (Mercado)"
+              "queryRef": "fact_market_kpis_daily.Total Views",
+              "nativeQueryRef": "Total Views"
             }
           ]
         }
@@ -42,18 +36,13 @@
         "sort": [
           {
             "field": {
-              "Aggregation": {
+              "Measure": {
                 "Expression": {
-                  "Column": {
-                    "Expression": {
-                      "SourceRef": {
-                        "Entity": "fact_market_kpis_daily"
-                      }
-                    },
-                    "Property": "total_views_market"
+                  "SourceRef": {
+                    "Entity": "fact_market_kpis_daily"
                   }
                 },
-                "Function": 0
+                "Property": "Total Views"
               }
             },
             "direction": "Descending"
@@ -78,7 +67,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#CCFF00'"
+                      "Value": "'#47F7B6'"
                     }
                   }
                 }
@@ -181,7 +170,21 @@
             "alignment": {
               "expr": {
                 "Literal": {
-                  "Value": "'center'"
+                  "Value": "'left'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "17D"
+                }
+              }
+            },
+            "heading": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Heading3'"
                 }
               }
             }
@@ -210,7 +213,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#21262D'"
+                      "Value": "'#202835'"
                     }
                   }
                 }
@@ -226,6 +229,20 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
                 }
               }
             }
@@ -285,7 +302,8 @@
             "Function": 0
           }
         },
-        "type": "Advanced"
+        "type": "Advanced",
+        "howCreated": "User"
       }
     ]
   }

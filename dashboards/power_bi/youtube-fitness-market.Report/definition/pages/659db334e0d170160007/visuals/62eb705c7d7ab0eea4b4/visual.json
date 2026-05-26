@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "62eb705c7d7ab0eea4b4",
   "position": {
-    "x": 38.422084122012095,
-    "y": 76.844168244024189,
-    "z": 1,
-    "height": 64.494212633377444,
-    "width": 758.83616140973891,
-    "tabOrder": 1
+    "x": 36.193219007723521,
+    "y": 43.431862809268225,
+    "z": 7000,
+    "height": 76.00575991621939,
+    "width": 475.33760963476891,
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,9 +19,9 @@
               {
                 "textRuns": [
                   {
-                    "value": "INTELIGÊNCIA DE MERCADO | YOUTUBE MAROMBA",
+                    "value": "YOUTUBE FITNESS",
                     "textStyle": {
-                      "fontSize": "24pt",
+                      "fontSize": "32pt",
                       "color": "#ffffff"
                     }
                   }

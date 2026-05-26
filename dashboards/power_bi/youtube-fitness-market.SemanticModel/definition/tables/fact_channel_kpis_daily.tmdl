@@ -26,6 +26,8 @@ table fact_channel_kpis_daily
 		summarizeBy: sum
 		sourceColumn: total_views_daily
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column total_likes_daily
